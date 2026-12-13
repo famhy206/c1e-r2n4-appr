@@ -1,0 +1,19 @@
+name: N4 sticky PR comment (README usage)
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: marocchino/sticky-pull-request-comment@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          header: n4-sticky
+          message: |
+            N4_STICKY static message (README usage) title=${{ github.event.pull_request.title }}
